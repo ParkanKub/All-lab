@@ -1,73 +1,64 @@
 #include <stdio.h>
 
-struct Student {
-    int id;
-    int mid;
-    int final_score;
+struct student
+{
+    int id, min, final;
 };
-
-int totalScore(struct Student s) {
-    return s.mid + s.final_score;
+int totalScore(struct student s)
+{
+    return s.min + s.final;
 }
 
-int main() {
+int main()
+{
     int n;
-    struct Student s;
-    FILE *fp;
+    struct student stu;
+    FILE *f;
 
-    if (scanf("%d", &n) != 1) {
-        return 0;
-    }
+    scanf("%d", &n);
 
-    fp = fopen("engce117_lab2_10.txt", "w");
-    if (fp == NULL) {
+    f = fopen("engce117_lab2_10.txt", "w");
+    if (f == NULL)
+    {
         return 1;
     }
-
-    for (int i = 0; i < n; i++) {
-        scanf("%d %d %d", &s.id, &s.mid, &s.final_score);
-        fprintf(fp, "%d %d %d\n", s.id, s.mid, s.final_score);
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d %d %d", &stu.id, &stu.min, &stu.final);
+        fprintf(f, "%d %d %d", stu.id, stu.min, stu.final);
     }
 
-    fclose(fp);
+    fclose(f);
 
-    fp = fopen("engce117_lab2_10.txt", "r");
-    if (fp == NULL) {
+    fopne("engce117_lab2_10.txt", "r");
+    if (f == NULL)
+    {
         return 1;
     }
-
-    int studentsCount = 0;
-    int passedCount = 0;
-    long long totalAll = 0;
+    int studentCount = 0;
+    int passedCout = 0;
+    int totalAll = 0;
     int bestId = 0;
     int bestScore = -1;
     int readCount;
+    while ((readCount = fscanf(f,"%d %d %d",&stu.id,&stu.min,&stu.final)) == 3){
+        int Score = totalScore(stu);
+        studentCount ++;
+        totalAll += Score;
 
-    while ((readCount = fscanf(fp, "%d %d %d", &s.id, &s.mid, &s.final_score)) == 3) {
-        int score = totalScore(s);
-        studentsCount++;
-        totalAll += score;
-
-        if (score >= 50) {
-            passedCount++;
+        if(Score >= 50){
+            passedCout++;
         }
-
-        if (studentsCount == 1 || score > bestScore) {
-            bestScore = score;
-            bestId = s.id;
+        if(studentCount == 1 || Score > bestScore){
+            bestScore = Score;
+            bestId = stu.id;
         }
     }
-
-    fclose(fp);
-
-    if (studentsCount == 0) {
+    if(studentCount == 0){
         bestId = 0;
     }
-
-    printf("Students = %d\n", studentsCount);
-    printf("Passed = %d\n", passedCount);
-    printf("Total = %lld\n", totalAll);
-    printf("Best = %d\n", bestId);
-
-    return 0;
+    printf("Students = %d\n",studentCount);
+    printf("Passed = %d\n",passedCout);
+    printf("Total = %lld\n",totalAll);
+    printf("Best = %d\n",bestId);
 }
